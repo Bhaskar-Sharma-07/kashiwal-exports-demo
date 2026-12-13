@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f6;
-  --foreground: #1c1917;
-  --brass: #b45309;
-  --brass-bright: #d97706;
-  --surface: #ffffff;
-  --surface-muted: #f3efe6;
+  --background: #f7f3ec;
+  --foreground: #1a1715;
+  --brass: #9e6b2b;
+  --brass-bright: #b8863b;
+  --surface: #fdfbf7;
+  --surface-muted: #ede6da;
+  --hairline: rgba(158, 107, 43, 0.22);
 }
 
 @theme inline {
@@ -20,15 +21,25 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #faf9f6;
-  color: #1c1917;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background-color: #faf9f6;
-  color: #1c1917;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+}
+
+body::before {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 }
 
 /* Offset smooth-scroll targets below the sticky navbar */
@@ -39,4 +50,35 @@ footer[id] {
 
 .font-display {
   font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+.luxury-border {
+  border: 1px solid var(--hairline);
+}
+
+.luxury-surface {
+  background-color: var(--surface);
+}
+
+.gold-glow {
+  background:
+    radial-gradient(ellipse at 68% 12%, rgba(184, 134, 59, 0.11), transparent 38%),
+    radial-gradient(ellipse at 8% 88%, rgba(158, 107, 43, 0.07), transparent 34%);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

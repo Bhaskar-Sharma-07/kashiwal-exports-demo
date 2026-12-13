@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import {
   CheckCircle2,
   Mail,
@@ -16,6 +17,7 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL_URL,
 } from "@/data/products";
+import { Reveal } from "@/components/Reveal";
 
 interface InquirySectionProps {
   selectedCategory: string;
@@ -119,7 +121,7 @@ export function InquirySection({
   );
 
   const directWhatsAppHref = buildWhatsAppUrl(
-    "Hi Kashiwal Exports, I would like to discuss a bulk B2B order."
+    "Hi Kashiwal Exports, I would like your B2B product catalogue, MOQ details, and FOB bulk pricing. I will share my target SKUs and order quantities."
   );
 
   const submittedWhatsAppHref = submittedInfo
@@ -138,35 +140,35 @@ export function InquirySection({
   return (
     <section
       id="contact"
-      className="bg-[#F3EFE6]/65 py-16 sm:py-20 lg:py-24"
+      className="bg-[#EDE6DA]/65 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Export Desk Details */}
-          <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B45309]">
+          <Reveal className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9E6B2B]">
               B2B Export Desk
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1A1715] sm:text-4xl">
               Request a Bulk FOB Quotation
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#1C1917]/75 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#1A1715]/75 sm:text-base">
               Share your assortment plan, target quantities, or custom drawings.
               Our Moradabad export specialists respond within 12 business hours
               with FOB/CIF pricing and sample timelines.
             </p>
 
-            <div className="mt-8 space-y-4 rounded-2xl border border-[#B45309]/20 bg-white p-6 shadow-xs">
+            <div className="mt-8 space-y-4 rounded-2xl border border-[#9E6B2B]/20 bg-white p-6 shadow-xs">
               <div className="flex items-start gap-3.5">
                 <MapPin
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#9E6B2B]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9E6B2B]">
                     Factory &amp; Showroom
                   </p>
-                  <p className="mt-1 text-sm text-[#1C1917]">
+                  <p className="mt-1 text-sm text-[#1A1715]">
                     Lakri Fazalpur Industrial Area, Moradabad, UP 244001, India
                   </p>
                 </div>
@@ -174,16 +176,16 @@ export function InquirySection({
 
               <div className="flex items-start gap-3.5">
                 <Mail
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#9E6B2B]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9E6B2B]">
                     Export Trade Email
                   </p>
                   <a
                     href={directEmailHref}
-                    className="mt-1 block text-sm font-medium text-[#1C1917] hover:text-[#B45309]"
+                    className="mt-1 block text-sm font-medium text-[#1A1715] hover:text-[#9E6B2B]"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -192,16 +194,16 @@ export function InquirySection({
 
               <div className="flex items-start gap-3.5">
                 <Phone
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#9E6B2B]"
                   aria-hidden="true"
                 />
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9E6B2B]">
                     Phone &amp; WhatsApp Trade Line
                   </p>
                   <a
                     href={PHONE_TEL_URL}
-                    className="block text-sm font-medium text-[#1C1917] hover:text-[#B45309]"
+                    className="block text-sm font-medium text-[#1A1715] hover:text-[#9E6B2B]"
                   >
                     {PHONE_DISPLAY}
                   </a>
@@ -209,7 +211,7 @@ export function InquirySection({
                     href={directWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] hover:text-[#D97706]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E6B2B] hover:text-[#B8863B]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Chat on WhatsApp ({PHONE_DISPLAY})</span>
@@ -217,11 +219,11 @@ export function InquirySection({
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#B45309]/20 bg-white p-6 shadow-sm sm:p-8">
+          <Reveal className="lg:col-span-7">
+            <div className="rounded-2xl border border-[#9E6B2B]/20 bg-white p-6 shadow-sm sm:p-8">
               {submittedInfo && (
                 <div
                   role="status"
@@ -251,7 +253,7 @@ export function InquirySection({
                           href={submittedWhatsAppHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#B45309] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D97706]"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#9E6B2B] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B8863B]"
                         >
                           <MessageCircle
                             className="h-3.5 w-3.5"
@@ -277,7 +279,7 @@ export function InquirySection({
                   <div>
                     <label
                       htmlFor="inq-name"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1C1917]/80"
+                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1A1715]/80"
                     >
                       Name *
                     </label>
@@ -288,7 +290,7 @@ export function InquirySection({
                       onChange={(e) => handleChange("name", e.target.value)}
                       placeholder="Your full name"
                       aria-invalid={Boolean(errors.name)}
-                      className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
+                      className="w-full rounded-lg border border-[#1A1715]/20 bg-[#F7F3EC] px-3.5 py-2.5 text-sm text-[#1A1715] placeholder:text-[#1A1715]/40 focus:border-[#9E6B2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8863B]/25"
                     />
                     {errors.name && (
                       <p className="mt-1 text-xs font-medium text-red-600">
@@ -300,7 +302,7 @@ export function InquirySection({
                   <div>
                     <label
                       htmlFor="inq-company"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1C1917]/80"
+                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1A1715]/80"
                     >
                       Company / Country *
                     </label>
@@ -313,7 +315,7 @@ export function InquirySection({
                       }
                       placeholder="Your company name & country"
                       aria-invalid={Boolean(errors.companyCountry)}
-                      className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
+                      className="w-full rounded-lg border border-[#1A1715]/20 bg-[#F7F3EC] px-3.5 py-2.5 text-sm text-[#1A1715] placeholder:text-[#1A1715]/40 focus:border-[#9E6B2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8863B]/25"
                     />
                     {errors.companyCountry && (
                       <p className="mt-1 text-xs font-medium text-red-600">
@@ -327,7 +329,7 @@ export function InquirySection({
                   <div>
                     <label
                       htmlFor="inq-email"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1C1917]/80"
+                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1A1715]/80"
                     >
                       Email *
                     </label>
@@ -338,7 +340,7 @@ export function InquirySection({
                       onChange={(e) => handleChange("email", e.target.value)}
                       placeholder="Your business email address"
                       aria-invalid={Boolean(errors.email)}
-                      className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
+                      className="w-full rounded-lg border border-[#1A1715]/20 bg-[#F7F3EC] px-3.5 py-2.5 text-sm text-[#1A1715] placeholder:text-[#1A1715]/40 focus:border-[#9E6B2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8863B]/25"
                     />
                     {errors.email && (
                       <p className="mt-1 text-xs font-medium text-red-600">
@@ -350,7 +352,7 @@ export function InquirySection({
                   <div>
                     <label
                       htmlFor="inq-whatsapp"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1C1917]/80"
+                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1A1715]/80"
                     >
                       WhatsApp Number *
                     </label>
@@ -361,7 +363,7 @@ export function InquirySection({
                       onChange={(e) => handleChange("whatsapp", e.target.value)}
                       placeholder="Your WhatsApp or phone number"
                       aria-invalid={Boolean(errors.whatsapp)}
-                      className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
+                      className="w-full rounded-lg border border-[#1A1715]/20 bg-[#F7F3EC] px-3.5 py-2.5 text-sm text-[#1A1715] placeholder:text-[#1A1715]/40 focus:border-[#9E6B2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8863B]/25"
                     />
                     {errors.whatsapp && (
                       <p className="mt-1 text-xs font-medium text-red-600">
@@ -374,7 +376,7 @@ export function InquirySection({
                 <div>
                   <label
                     htmlFor="inq-category"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1C1917]/80"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1A1715]/80"
                   >
                     Product Category *
                   </label>
@@ -387,7 +389,7 @@ export function InquirySection({
                         setErrors((prev) => ({ ...prev, category: undefined }));
                       }
                     }}
-                    className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
+                    className="w-full rounded-lg border border-[#1A1715]/20 bg-[#F7F3EC] px-3.5 py-2.5 text-sm text-[#1A1715] focus:border-[#9E6B2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8863B]/25"
                   >
                     {INQUIRY_CATEGORY_OPTIONS.map((option) => (
                       <option key={option} value={option}>
@@ -405,7 +407,7 @@ export function InquirySection({
                 <div>
                   <label
                     htmlFor="inq-message"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1C1917]/80"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#1A1715]/80"
                   >
                     Order Details &amp; Target Quantities *
                   </label>
@@ -416,7 +418,7 @@ export function InquirySection({
                     onChange={(e) => handleChange("message", e.target.value)}
                     placeholder="Specify SKU codes (e.g. KB-101, KB-202), estimated container/unit volume, preferred brass finish, and destination port..."
                     aria-invalid={Boolean(errors.message)}
-                    className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
+                    className="w-full rounded-lg border border-[#1A1715]/20 bg-[#F7F3EC] px-3.5 py-2.5 text-sm text-[#1A1715] placeholder:text-[#1A1715]/40 focus:border-[#9E6B2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8863B]/25"
                   />
                   {errors.message && (
                     <p className="mt-1 text-xs font-medium text-red-600">
@@ -425,16 +427,17 @@ export function InquirySection({
                   )}
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#D97706] focus:outline-none focus:ring-2 focus:ring-[#D97706] focus:ring-offset-2 cursor-pointer"
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#9E6B2B] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B8863B] focus:outline-none focus:ring-2 focus:ring-[#B8863B] focus:ring-offset-2 cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Submit Bulk Export Inquiry</span>
-                </button>
+                </motion.button>
               </form>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

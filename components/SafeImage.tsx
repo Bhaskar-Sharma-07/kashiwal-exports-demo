@@ -20,18 +20,13 @@ export function SafeImage({
   fallbackSrc = DEFAULT_FALLBACK,
   priority = false,
 }: SafeImageProps) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const [hasError, setHasError] = useState(false);
-
-  const handleError = () => {
-    if (!hasError) {
-      setHasError(true);
-      setImgSrc(fallbackSrc);
-    }
-  };
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgSrc = failedSrc === src ? fallbackSrc : src;
+  const handleError = () => setFailedSrc(src);
 
   return (
     <Image
+      key={src}
       src={imgSrc}
       alt={alt}
       width={900}

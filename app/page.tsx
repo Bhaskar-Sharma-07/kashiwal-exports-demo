@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ProductCatalogue } from "@/components/ProductCatalogue";
@@ -29,27 +30,29 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#1C1917]">
-      <Navbar onOpenCatalogueModal={() => setCatalogueModalOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-screen flex-col bg-[#F7F3EC] text-[#1A1715]">
+        <Navbar onOpenCatalogueModal={() => setCatalogueModalOpen(true)} />
 
-      <main className="flex-1">
-        <HeroSection />
-        <ProductCatalogue
-          onRequestQuoteForCategory={handleRequestQuoteForCategory}
+        <main className="flex-1">
+          <HeroSection />
+          <ProductCatalogue
+            onRequestQuoteForCategory={handleRequestQuoteForCategory}
+          />
+          <TrustAndProcess />
+          <InquirySection
+            selectedCategory={selectedInquiryCategory}
+            onCategoryChange={setSelectedInquiryCategory}
+          />
+        </main>
+
+        <Footer />
+
+        <CatalogueModal
+          isOpen={catalogueModalOpen}
+          onClose={() => setCatalogueModalOpen(false)}
         />
-        <TrustAndProcess />
-        <InquirySection
-          selectedCategory={selectedInquiryCategory}
-          onCategoryChange={setSelectedInquiryCategory}
-        />
-      </main>
-
-      <Footer />
-
-      <CatalogueModal
-        isOpen={catalogueModalOpen}
-        onClose={() => setCatalogueModalOpen(false)}
-      />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

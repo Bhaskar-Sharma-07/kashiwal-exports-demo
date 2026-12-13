@@ -44,10 +44,12 @@ export const HERO_WHATSAPP_URL = buildWhatsAppUrl(
 );
 
 export const HERO_IMAGE_URL =
-  "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=1200&q=85";
+  "https://images.unsplash.com/photo-1760727467204-981086f6adfc?auto=format&fit=crop&w=1800&q=85";
 
-export function buildProductWhatsAppUrl(product: Pick<Product, "name" | "sku">): string {
-  const message = `Hi Kashiwal Exports, I would like a B2B bulk quote for ${product.name} (SKU: ${product.sku}). Please share FOB pricing, MOQ, and lead time.`;
+export function buildProductWhatsAppUrl(
+  product: Pick<Product, "name" | "sku" | "moq">
+): string {
+  const message = `Hi Kashiwal Exports, I would like a B2B bulk quote for ${product.name} (SKU: ${product.sku}, ${product.moq}). Please share FOB pricing, tier pricing, customization options, and lead time.`;
   return buildWhatsAppUrl(message);
 }
 
@@ -84,7 +86,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Hand-pierced Moradabad lattice lantern engineered for boutique hospitality lobbies, resort verandas, and luxury retail lighting assortments.",
     imageUrl:
-      "https://images.unsplash.com/photo-1581357475258-b42c1fa9d139?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1760727467204-981086f6adfc?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Handcrafted solid brass hanging candle lantern with intricate filigree",
   },
   {
@@ -102,7 +104,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Architectural geometric pendant light fabricated from precision-brazed solid brass rods, suited for international café chains and home lighting retailers.",
     imageUrl:
-      "https://images.unsplash.com/photo-1508748205303-3dce15799a5e?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1733493520076-56882ea21085?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Warm geometric metal cage pendant lamps suspended in hospitality interior",
   },
   {
@@ -120,7 +122,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Signature hand-beaten honeycomb vessel showcasing traditional Moradabad repoussé metalwork for floral boutiques and department store giftware.",
     imageUrl:
-      "https://images.unsplash.com/photo-1784395824375-7014edcc0814?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1762548470420-49f55dee86df?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Hammered honeycomb metallic copper and brass tall flower vase",
   },
   {
@@ -138,7 +140,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Tapered spun-brass indoor planters engineered with nested shipping geometry to optimize ocean freight volume for global garden and homeware chains.",
     imageUrl:
-      "https://images.unsplash.com/photo-1497990571654-77aa8ec36038?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1580064141068-f42c18d153f5?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Set of three spun brass indoor planter pots with metallic watering pitcher",
   },
   {
@@ -156,7 +158,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Sculptural organic-rim brass bowl crafted by master metalsmiths for fine-dining table styling, hotel concierge welcome displays, and retail gift sets.",
     imageUrl:
-      "https://images.unsplash.com/photo-1786840228865-67f3a4b71e80?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1786840228836-137f4f9ad61c?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Hand-hammered golden solid brass sculptural serving bowl",
   },
   {
@@ -174,7 +176,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Timeless lathe-turned and sand-cast pedestal votive holders ideal for banquet hospitality tables, seasonal retail collections, and spa interiors.",
     imageUrl:
-      "https://images.unsplash.com/photo-1771257329173-78c40fe3b886?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1729087176894-778570ba2bf8?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Collection of lit handcrafted solid brass pedestal candle holders",
   },
   {
@@ -192,7 +194,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Heirloom-quality ornate scrollwork frame sand-cast in Moradabad and hand-chiseled for luxury hotel suites, architectural specifiers, and gallery showrooms.",
     imageUrl:
-      "https://images.unsplash.com/photo-1719861552297-97ff328cc134?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1585033120874-0300a04ded70?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Ornate gilded cast brass wall mirror with intricate handcrafted scrollwork",
   },
   {
@@ -210,7 +212,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Contemporary fluted dimensional brass wall relief designed for commercial hospitality corridors, executive lounges, and modern design-led retail.",
     imageUrl:
-      "https://images.unsplash.com/photo-1714515982431-21369804a3b5?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1612392549386-b6969764af6f?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Sculptural fluted brushed brass architectural wall art relief",
   },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Download, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import {
   buildMailtoUrl,
@@ -54,33 +55,33 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#B45309]/15 bg-[#FAF9F6]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#9E6B2B]/15 bg-[#F7F3EC]/95 backdrop-blur-md">
       {/* Slim Trade Contact Strip */}
-      <div className="border-b border-[#B45309]/20 bg-[#1C1917] text-[#FAF9F6]/90">
+      <div className="border-b border-[#9E6B2B]/20 bg-[#1A1715] text-[#F7F3EC]/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
-          <span className="hidden font-medium tracking-wider text-[#FAF9F6]/75 sm:inline">
+          <span className="hidden font-medium tracking-wider text-[#F7F3EC]/75 sm:inline">
             ISO 9001 &amp; EPCH Certified Export Desk • Moradabad, India
           </span>
           <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:w-auto sm:justify-end">
             <a
               href={PHONE_TEL_URL}
-              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#D97706]"
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#B8863B]"
             >
-              <Phone className="h-3 w-3 text-[#D97706]" aria-hidden="true" />
+              <Phone className="h-3 w-3 text-[#B8863B]" aria-hidden="true" />
               <span>{PHONE_DISPLAY}</span>
             </a>
             <a
               href={headerMailHref}
-              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#D97706]"
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#B8863B]"
             >
-              <Mail className="h-3 w-3 text-[#D97706]" aria-hidden="true" />
+              <Mail className="h-3 w-3 text-[#B8863B]" aria-hidden="true" />
               <span className="truncate">{CONTACT_EMAIL}</span>
             </a>
             <a
               href={HERO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 font-medium text-[#D97706] transition-colors hover:text-white md:inline-flex"
+              className="hidden items-center gap-1.5 font-medium text-[#B8863B] transition-colors hover:text-white md:inline-flex"
             >
               <MessageCircle className="h-3 w-3" aria-hidden="true" />
               <span>WhatsApp Trade Line</span>
@@ -98,7 +99,7 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
         >
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#B45309]/35 bg-[#F3EFE6] text-[#B45309] shadow-xs transition-colors group-hover:bg-[#B45309] group-hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#9E6B2B]/35 bg-[#EDE6DA] text-[#9E6B2B] shadow-xs transition-colors group-hover:bg-[#9E6B2B] group-hover:text-white"
           >
             <svg
               viewBox="0 0 32 32"
@@ -113,10 +114,10 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
             </svg>
           </span>
           <div className="flex flex-col leading-tight">
-            <span className="font-display text-base font-semibold tracking-[0.16em] text-[#1C1917] sm:text-lg">
+            <span className="font-display text-base font-semibold tracking-[0.16em] text-[#1A1715] sm:text-lg">
               KASHIWAL EXPORTS
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#B45309]">
+            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#9E6B2B]">
               Moradabad • Brass &amp; Decor
             </span>
           </div>
@@ -132,7 +133,7 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-sm font-medium text-[#1C1917]/80 transition-colors hover:text-[#B45309]"
+              className="text-sm font-medium text-[#1A1715]/80 transition-colors hover:text-[#9E6B2B]"
             >
               {link.label}
             </a>
@@ -141,29 +142,31 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
 
         {/* Desktop CTA + Mobile Hamburger */}
         <div className="flex items-center gap-3">
-          <button
+          <motion.button
             type="button"
             onClick={onOpenCatalogueModal}
-            className="hidden items-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#D97706] focus:outline-none focus:ring-2 focus:ring-[#D97706] focus:ring-offset-2 focus:ring-offset-[#FAF9F6] sm:inline-flex cursor-pointer"
+            whileTap={{ scale: 0.97 }}
+            className="hidden items-center gap-2 rounded-lg bg-[#9E6B2B] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#B8863B] focus:outline-none focus:ring-2 focus:ring-[#B8863B] focus:ring-offset-2 focus:ring-offset-[#F7F3EC] sm:inline-flex cursor-pointer"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Catalogue</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1C1917]/15 bg-white text-[#1C1917] transition-colors hover:border-[#B45309] hover:text-[#B45309] lg:hidden cursor-pointer"
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1A1715]/15 bg-white text-[#1A1715] transition-colors hover:border-[#9E6B2B] hover:text-[#9E6B2B] lg:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -171,7 +174,7 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#B45309]/15 bg-[#FAF9F6] px-4 py-5 shadow-lg lg:hidden"
+          className="border-t border-[#9E6B2B]/15 bg-[#F7F3EC] px-4 py-5 shadow-lg lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => (
@@ -179,44 +182,45 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE6] hover:text-[#B45309]"
+                className="rounded-lg px-3 py-2.5 text-base font-medium text-[#1A1715] transition-colors hover:bg-[#EDE6DA] hover:text-[#9E6B2B]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="mt-4 space-y-2 border-t border-[#1C1917]/10 pt-4 text-xs text-[#1C1917]/80">
+          <div className="mt-4 space-y-2 border-t border-[#1A1715]/10 pt-4 text-xs text-[#1A1715]/80">
             <a
               href={PHONE_TEL_URL}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium hover:bg-[#F3EFE6] hover:text-[#B45309]"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium hover:bg-[#EDE6DA] hover:text-[#9E6B2B]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#9E6B2B]" aria-hidden="true" />
               <span>Call Export Desk: {PHONE_DISPLAY}</span>
             </a>
             <a
               href={headerMailHref}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium hover:bg-[#F3EFE6] hover:text-[#B45309]"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium hover:bg-[#EDE6DA] hover:text-[#9E6B2B]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+              <Mail className="h-3.5 w-3.5 text-[#9E6B2B]" aria-hidden="true" />
               <span>{CONTACT_EMAIL}</span>
             </a>
           </div>
 
           <div className="mt-3 pt-1">
-            <button
+            <motion.button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenCatalogueModal();
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#D97706] cursor-pointer"
+              whileTap={{ scale: 0.97 }}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#9E6B2B] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B8863B] cursor-pointer"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download Catalogue</span>
-            </button>
+            </motion.button>
           </div>
         </div>
       )}

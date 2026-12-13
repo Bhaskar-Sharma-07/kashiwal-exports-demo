@@ -40,7 +40,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#1C1917]">
+      <body className="min-h-full flex flex-col bg-[#F7F3EC] text-[#1A1715]">
         {children}
       </body>
     </html>
