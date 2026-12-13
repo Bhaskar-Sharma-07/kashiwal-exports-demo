@@ -23,17 +23,41 @@ export interface Product {
   imageAlt: string;
 }
 
-export const WHATSAPP_NUMBER = "919876543210";
+export const WHATSAPP_NUMBER = "917078911600";
+export const PHONE_DISPLAY = "+91 70789 11600";
+export const PHONE_TEL_URL = "tel:+917078911600";
+export const CONTACT_EMAIL = "bhaskarsharma2905@gmail.com";
 
-export const HERO_WHATSAPP_URL =
-  "https://wa.me/919876543210?text=Hi%20Kashiwal%20Exports,%20I%20would%20like%20to%20request%20your%20B2B%20export%20catalogue.";
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildMailtoUrl(subject: string, body?: string): string {
+  const query = body
+    ? `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    : `subject=${encodeURIComponent(subject)}`;
+  return `mailto:${CONTACT_EMAIL}?${query}`;
+}
+
+export const HERO_WHATSAPP_URL = buildWhatsAppUrl(
+  "Hi Kashiwal Exports, I would like to request your B2B export catalogue."
+);
 
 export const HERO_IMAGE_URL =
   "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=1200&q=85";
 
 export function buildProductWhatsAppUrl(product: Pick<Product, "name" | "sku">): string {
   const message = `Hi Kashiwal Exports, I would like a B2B bulk quote for ${product.name} (SKU: ${product.sku}). Please share FOB pricing, MOQ, and lead time.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return buildWhatsAppUrl(message);
+}
+
+export function buildProductMailtoUrl(
+  product: Pick<Product, "name" | "sku" | "moq">
+): string {
+  return buildMailtoUrl(
+    `B2B Bulk Quote Request: ${product.name} (${product.sku})`,
+    `Hi Kashiwal Exports,\n\nI would like a B2B FOB quotation for ${product.name} (SKU: ${product.sku}, ${product.moq}).\n\nPlease share tier pricing, customization options, and estimated lead time.\n\nThank you.`
+  );
 }
 
 export const PRODUCT_CATEGORIES: FilterCategory[] = [

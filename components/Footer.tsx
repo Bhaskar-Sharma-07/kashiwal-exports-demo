@@ -1,8 +1,21 @@
 "use client";
 
 import React from "react";
-import { Award, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
-import { HERO_WHATSAPP_URL } from "@/data/products";
+import {
+  Award,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  buildMailtoUrl,
+  CONTACT_EMAIL,
+  HERO_WHATSAPP_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL_URL,
+} from "@/data/products";
 
 const CERTIFICATIONS = [
   { code: "IEC", subtitle: "DGFT Registered Exporter" },
@@ -22,12 +35,17 @@ export function Footer() {
     }
   };
 
+  const footerEmailHref = buildMailtoUrl(
+    "B2B Export Inquiry - Kashiwal Brass Exports",
+    "Hi Kashiwal Exports,\n\nI would like to inquire about wholesale pricing and export documentation."
+  );
+
   return (
     <>
       <footer className="border-t border-[#B45309]/25 bg-[#1C1917] text-[#FAF9F6]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Brand & Address */}
+            {/* Brand & Contact Info */}
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D97706]/50 bg-[#B45309]/20 text-[#D97706]">
@@ -49,14 +67,57 @@ export function Footer() {
                 architectural decor from Moradabad, India.
               </p>
 
-              <div className="mt-5 flex items-start gap-2.5 text-sm text-[#FAF9F6]/85">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Lakri Fazalpur Industrial Area, Moradabad, UP 244001, India
-                </span>
+              <div className="mt-5 space-y-2.5 text-sm text-[#FAF9F6]/85">
+                <div className="flex items-start gap-2.5">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    Lakri Fazalpur Industrial Area, Moradabad, UP 244001, India
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <Phone
+                    className="h-4 w-4 shrink-0 text-[#D97706]"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={PHONE_TEL_URL}
+                    className="transition-colors hover:text-[#D97706]"
+                  >
+                    {PHONE_DISPLAY}
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <Mail
+                    className="h-4 w-4 shrink-0 text-[#D97706]"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={footerEmailHref}
+                    className="transition-colors hover:text-[#D97706]"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <MessageCircle
+                    className="h-4 w-4 shrink-0 text-[#D97706]"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={HERO_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[#D97706]"
+                  >
+                    WhatsApp Export Desk ({PHONE_DISPLAY})
+                  </a>
+                </div>
               </div>
             </div>
 

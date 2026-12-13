@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import {
+  buildMailtoUrl,
+  CONTACT_EMAIL,
+  HERO_WHATSAPP_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL_URL,
+} from "@/data/products";
 
 interface NavbarProps {
   onOpenCatalogueModal: () => void;
@@ -41,8 +48,47 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
     }
   };
 
+  const headerMailHref = buildMailtoUrl(
+    "B2B Export Inquiry - Kashiwal Brass Exports",
+    "Hi Kashiwal Exports,\n\nI would like to inquire about wholesale pricing and your B2B export catalogue."
+  );
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#B45309]/15 bg-[#FAF9F6]/95 backdrop-blur-md">
+      {/* Slim Trade Contact Strip */}
+      <div className="border-b border-[#B45309]/20 bg-[#1C1917] text-[#FAF9F6]/90">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
+          <span className="hidden font-medium tracking-wider text-[#FAF9F6]/75 sm:inline">
+            ISO 9001 &amp; EPCH Certified Export Desk • Moradabad, India
+          </span>
+          <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:w-auto sm:justify-end">
+            <a
+              href={PHONE_TEL_URL}
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#D97706]"
+            >
+              <Phone className="h-3 w-3 text-[#D97706]" aria-hidden="true" />
+              <span>{PHONE_DISPLAY}</span>
+            </a>
+            <a
+              href={headerMailHref}
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-[#D97706]"
+            >
+              <Mail className="h-3 w-3 text-[#D97706]" aria-hidden="true" />
+              <span className="truncate">{CONTACT_EMAIL}</span>
+            </a>
+            <a
+              href={HERO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 font-medium text-[#D97706] transition-colors hover:text-white md:inline-flex"
+            >
+              <MessageCircle className="h-3 w-3" aria-hidden="true" />
+              <span>WhatsApp Trade Line</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Logo */}
         <a
@@ -139,7 +185,27 @@ export function Navbar({ onOpenCatalogueModal }: NavbarProps) {
               </a>
             ))}
           </nav>
-          <div className="mt-4 border-t border-[#1C1917]/10 pt-4">
+
+          <div className="mt-4 space-y-2 border-t border-[#1C1917]/10 pt-4 text-xs text-[#1C1917]/80">
+            <a
+              href={PHONE_TEL_URL}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium hover:bg-[#F3EFE6] hover:text-[#B45309]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+              <span>Call Export Desk: {PHONE_DISPLAY}</span>
+            </a>
+            <a
+              href={headerMailHref}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium hover:bg-[#F3EFE6] hover:text-[#B45309]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+              <span>{CONTACT_EMAIL}</span>
+            </a>
+          </div>
+
+          <div className="mt-3 pt-1">
             <button
               type="button"
               onClick={() => {

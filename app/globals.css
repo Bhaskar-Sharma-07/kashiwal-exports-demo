@@ -34,7 +34,7 @@ body {
 /* Offset smooth-scroll targets below the sticky navbar */
 section[id],
 footer[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 7.5rem;
 }
 
 .font-display {

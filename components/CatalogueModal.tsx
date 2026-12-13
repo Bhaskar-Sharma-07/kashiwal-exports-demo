@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, Download, FileSpreadsheet, X } from "lucide-react";
+import { CheckCircle2, Download, FileSpreadsheet, Mail, X } from "lucide-react";
+import { buildMailtoUrl, buildWhatsAppUrl, CONTACT_EMAIL } from "@/data/products";
 
 interface CatalogueModalProps {
   isOpen: boolean;
@@ -44,6 +45,12 @@ export function CatalogueModal({ isOpen, onClose }: CatalogueModalProps) {
     setError("");
     setSubmitted(true);
   };
+
+  const catalogueRequestMessage = `Hi Kashiwal Exports, I am ${name} from ${company}. I just requested your B2B catalogue (${contact}). Please share the PDF on WhatsApp.`;
+  const catalogueEmailHref = buildMailtoUrl(
+    `B2B Catalogue Request — ${company}`,
+    `Hi Kashiwal Exports,\n\nI am ${name} from ${company} (${contact}). Please send me the 2026–2027 Wholesale B2B Export Catalogue & FOB Price List.\n\nThank you.`
+  );
 
   return (
     <div
@@ -88,7 +95,14 @@ export function CatalogueModal({ isOpen, onClose }: CatalogueModalProps) {
             <p className="mb-6 text-sm leading-relaxed text-[#1C1917]/75">
               Receive our 64-page PDF lookbook with FOB Moradabad / Nhava Sheva
               tier pricing, carton CBM specs, and MOQ sheets for 240+ artisanal
-              brass SKUs.
+              brass SKUs. Direct inquiries:{" "}
+              <a
+                href={buildMailtoUrl("B2B Export Catalogue Inquiry")}
+                className="font-medium text-[#B45309] underline-offset-2 hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -104,7 +118,7 @@ export function CatalogueModal({ isOpen, onClose }: CatalogueModalProps) {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Clara Vance"
+                  placeholder="Your full name"
                   className="w-full rounded-lg border border-[#1C1917]/20 bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
                 />
               </div>
@@ -121,7 +135,7 @@ export function CatalogueModal({ isOpen, onClose }: CatalogueModalProps) {
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  placeholder="e.g., Atelier Home Living, UK"
+                  placeholder="Your company name & country"
                   className="w-full rounded-lg border border-[#1C1917]/20 bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
                 />
               </div>
@@ -138,7 +152,7 @@ export function CatalogueModal({ isOpen, onClose }: CatalogueModalProps) {
                   type="text"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  placeholder="e.g., sourcing@atelierhome.co.uk or +44 7700 900123"
+                  placeholder="Your work email or WhatsApp number"
                   className="w-full rounded-lg border border-[#1C1917]/20 bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
                 />
               </div>
@@ -179,16 +193,21 @@ export function CatalogueModal({ isOpen, onClose }: CatalogueModalProps) {
               to <span className="font-semibold text-[#1C1917]">{contact}</span>.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center">
               <a
-                href={`https://wa.me/919876543210?text=${encodeURIComponent(
-                  `Hi Kashiwal Exports, I am ${name} from ${company}. I just requested your B2B catalogue (${contact}). Please share the PDF on WhatsApp.`
-                )}`}
+                href={buildWhatsAppUrl(catalogueRequestMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-lg bg-[#B45309] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D97706]"
               >
                 Get Instant PDF on WhatsApp
+              </a>
+              <a
+                href={catalogueEmailHref}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#B45309]/40 bg-white px-4 py-2.5 text-sm font-semibold text-[#B45309] transition-colors hover:bg-[#F3EFE6]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Email Request</span>
               </a>
               <button
                 type="button"

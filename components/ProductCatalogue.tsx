@@ -6,6 +6,7 @@ import {
   Clock,
   Eye,
   Layers,
+  Mail,
   MessageCircle,
   PackageCheck,
   Ruler,
@@ -15,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  buildProductMailtoUrl,
   buildProductWhatsAppUrl,
   FilterCategory,
   PRODUCT_CATEGORIES,
@@ -379,15 +381,23 @@ export function ProductCatalogue({
                   </div>
                 </dl>
 
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                   <a
                     href={buildProductWhatsAppUrl(quickViewProduct)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D97706]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D97706]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>Bulk Quote on WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={buildProductMailtoUrl(quickViewProduct)}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#B45309]/40 bg-white px-4 py-3 text-sm font-semibold text-[#B45309] transition-colors hover:bg-[#F3EFE6]"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>Email Quote</span>
                   </a>
 
                   {onRequestQuoteForCategory && (
@@ -398,9 +408,9 @@ export function ProductCatalogue({
                         setQuickViewProduct(null);
                         onRequestQuoteForCategory(cat);
                       }}
-                      className="inline-flex items-center justify-center rounded-lg border border-[#1C1917]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#B45309] hover:text-[#B45309] cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-lg border border-[#1C1917]/20 bg-white px-4 py-3 text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#B45309] hover:text-[#B45309] cursor-pointer"
                     >
-                      Send Inquiry Form
+                      Inquiry Form
                     </button>
                   )}
                 </div>

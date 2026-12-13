@@ -9,6 +9,13 @@ import {
   Phone,
   Send,
 } from "lucide-react";
+import {
+  buildMailtoUrl,
+  buildWhatsAppUrl,
+  CONTACT_EMAIL,
+  PHONE_DISPLAY,
+  PHONE_TEL_URL,
+} from "@/data/products";
 
 interface InquirySectionProps {
   selectedCategory: string;
@@ -21,6 +28,10 @@ interface FormValues {
   email: string;
   whatsapp: string;
   message: string;
+}
+
+interface SubmittedInquiry extends FormValues {
+  category: string;
 }
 
 type FormErrors = Partial<Record<keyof FormValues | "category", string>>;
@@ -47,11 +58,9 @@ export function InquirySection({
 }: InquirySectionProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedInfo, setSubmittedInfo] = useState<{
-    name: string;
-    companyCountry: string;
-    category: string;
-  } | null>(null);
+  const [submittedInfo, setSubmittedInfo] = useState<SubmittedInquiry | null>(
+    null
+  );
 
   const validate = (v: FormValues, category: string): FormErrors => {
     const next: FormErrors = {};
@@ -96,10 +105,35 @@ export function InquirySection({
     setSubmittedInfo({
       name: values.name.trim(),
       companyCountry: values.companyCountry.trim(),
+      email: values.email.trim(),
+      whatsapp: values.whatsapp.trim(),
       category: selectedCategory,
+      message: values.message.trim(),
     });
     setValues(INITIAL_VALUES);
   };
+
+  const directEmailHref = buildMailtoUrl(
+    "B2B Bulk Export Inquiry - Kashiwal Brass Exports",
+    "Hi Kashiwal Exports,\n\nI would like to request an FOB bulk quotation for:\n- Product Category / SKU:\n- Target Quantity:\n- Destination Port:\n\nThank you."
+  );
+
+  const directWhatsAppHref = buildWhatsAppUrl(
+    "Hi Kashiwal Exports, I would like to discuss a bulk B2B order."
+  );
+
+  const submittedWhatsAppHref = submittedInfo
+    ? buildWhatsAppUrl(
+        `Hi Kashiwal Exports, I just submitted a B2B inquiry:\nName: ${submittedInfo.name}\nCompany/Country: ${submittedInfo.companyCountry}\nEmail: ${submittedInfo.email}\nWhatsApp: ${submittedInfo.whatsapp}\nCategory: ${submittedInfo.category}\nDetails: ${submittedInfo.message}`
+      )
+    : "";
+
+  const submittedEmailHref = submittedInfo
+    ? buildMailtoUrl(
+        `B2B Bulk Export Inquiry — ${submittedInfo.companyCountry} (${submittedInfo.category})`,
+        `Hi Kashiwal Exports,\n\nPlease find my B2B bulk inquiry details below:\n\nName: ${submittedInfo.name}\nCompany / Country: ${submittedInfo.companyCountry}\nBusiness Email: ${submittedInfo.email}\nWhatsApp / Phone: ${submittedInfo.whatsapp}\nProduct Category: ${submittedInfo.category}\n\nOrder Details:\n${submittedInfo.message}\n\nPlease share FOB pricing, MOQ, and lead time.`
+      )
+    : "";
 
   return (
     <section
@@ -148,10 +182,10 @@ export function InquirySection({
                     Export Trade Email
                   </p>
                   <a
-                    href="mailto:exports@kashiwalbrass.com"
+                    href={directEmailHref}
                     className="mt-1 block text-sm font-medium text-[#1C1917] hover:text-[#B45309]"
                   >
-                    exports@kashiwalbrass.com
+                    {CONTACT_EMAIL}
                   </a>
                 </div>
               </div>
@@ -161,21 +195,24 @@ export function InquirySection({
                   className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]"
                   aria-hidden="true"
                 />
-                <div>
+                <div className="space-y-1.5">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-                    WhatsApp &amp; Direct Trade Line
+                    Phone &amp; WhatsApp Trade Line
                   </p>
                   <a
-                    href="https://wa.me/919876543210?text=Hi%20Kashiwal%20Exports,%20I%20would%20like%20to%20discuss%20a%20bulk%20B2B%20order."
+                    href={PHONE_TEL_URL}
+                    className="block text-sm font-medium text-[#1C1917] hover:text-[#B45309]"
+                  >
+                    {PHONE_DISPLAY}
+                  </a>
+                  <a
+                    href={directWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C1917] hover:text-[#B45309]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] hover:text-[#D97706]"
                   >
-                    <span>+91 98765 43210</span>
-                    <MessageCircle
-                      className="h-3.5 w-3.5 text-[#B45309]"
-                      aria-hidden="true"
-                    />
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Chat on WhatsApp ({PHONE_DISPLAY})</span>
                   </a>
                 </div>
               </div>
@@ -189,25 +226,48 @@ export function InquirySection({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mb-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950"
+                  className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950"
                 >
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  <div className="text-sm">
-                    <p className="font-semibold">
-                      Bulk Export Inquiry Received — Thank You,{" "}
-                      {submittedInfo.name}!
-                    </p>
-                    <p className="mt-1 text-emerald-900/85">
-                      Our export manager has logged your inquiry for{" "}
-                      <span className="font-medium">
-                        {submittedInfo.companyCountry}
-                      </span>{" "}
-                      ({submittedInfo.category}) and will send your FOB quote
-                      within 12 business hours.
-                    </p>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2
+                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                      aria-hidden="true"
+                    />
+                    <div className="text-sm">
+                      <p className="font-semibold">
+                        Bulk Export Inquiry Received — Thank You,{" "}
+                        {submittedInfo.name}!
+                      </p>
+                      <p className="mt-1 text-emerald-900/85">
+                        Our export manager has logged your inquiry for{" "}
+                        <span className="font-medium">
+                          {submittedInfo.companyCountry}
+                        </span>{" "}
+                        ({submittedInfo.category}) and will send your FOB quote
+                        within 12 business hours.
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <a
+                          href={submittedWhatsAppHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#B45309] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D97706]"
+                        >
+                          <MessageCircle
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                          <span>Send Inquiry on WhatsApp</span>
+                        </a>
+                        <a
+                          href={submittedEmailHref}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/25 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/60"
+                        >
+                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Send Copy via Email</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -251,7 +311,7 @@ export function InquirySection({
                       onChange={(e) =>
                         handleChange("companyCountry", e.target.value)
                       }
-                      placeholder="e.g., Nordik Living, Germany"
+                      placeholder="Your company name & country"
                       aria-invalid={Boolean(errors.companyCountry)}
                       className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
                     />
@@ -276,7 +336,7 @@ export function InquirySection({
                       type="email"
                       value={values.email}
                       onChange={(e) => handleChange("email", e.target.value)}
-                      placeholder="buyer@company.com"
+                      placeholder="Your business email address"
                       aria-invalid={Boolean(errors.email)}
                       className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
                     />
@@ -299,7 +359,7 @@ export function InquirySection({
                       type="tel"
                       value={values.whatsapp}
                       onChange={(e) => handleChange("whatsapp", e.target.value)}
-                      placeholder="+49 170 1234567"
+                      placeholder="Your WhatsApp or phone number"
                       aria-invalid={Boolean(errors.whatsapp)}
                       className="w-full rounded-lg border border-[#1C1917]/20 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D97706]/25"
                     />
