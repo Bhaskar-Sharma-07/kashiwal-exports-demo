@@ -12,6 +12,7 @@ import {
 } from "@/components/InquirySection";
 import { Footer } from "@/components/Footer";
 import { CatalogueModal } from "@/components/CatalogueModal";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 export default function HomePage() {
   const [catalogueModalOpen, setCatalogueModalOpen] = useState(false);
@@ -31,7 +32,8 @@ export default function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col bg-[#F7F3EC] text-[#1A1715]">
+      <div className="flex min-h-screen flex-col bg-[#F6F1E7] text-[#171412]">
+        <ScrollProgress />
         <Navbar onOpenCatalogueModal={() => setCatalogueModalOpen(true)} />
 
         <main className="flex-1">

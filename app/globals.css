@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f3ec;
-  --foreground: #1a1715;
-  --brass: #9e6b2b;
-  --brass-bright: #b8863b;
-  --surface: #fdfbf7;
-  --surface-muted: #ede6da;
-  --hairline: rgba(158, 107, 43, 0.22);
+  --background: #f6f1e7;
+  --foreground: #171412;
+  --brass: #9a6728;
+  --brass-bright: #c59348;
+  --surface: #fbf8f1;
+  --surface-muted: #ece4d6;
+  --hairline: rgba(154, 103, 40, 0.22);
 }
 
 @theme inline {
@@ -66,13 +66,28 @@ svg.lucide {
 
 .gold-glow {
   background:
-    radial-gradient(ellipse at 68% 12%, rgba(184, 134, 59, 0.11), transparent 38%),
-    radial-gradient(ellipse at 8% 88%, rgba(158, 107, 43, 0.07), transparent 34%);
+    radial-gradient(ellipse at 68% 12%, rgba(197, 147, 72, 0.12), transparent 38%),
+    radial-gradient(ellipse at 8% 88%, rgba(154, 103, 40, 0.07), transparent 34%);
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+.showroom-progress {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.image-sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 247, 226, 0.32) 48%,
+    transparent 72%
+  );
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
